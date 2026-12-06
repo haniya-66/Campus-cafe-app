@@ -1,6 +1,18 @@
 import { Pressable, Text, StyleSheet } from "react-native";
 
-export default function MenuCard({ name, price, details, onPress }) {
+type MenuCardProps = {
+  name: string;
+  price: number;
+  details?: string;
+  onPress: () => void;
+};
+
+export default function MenuCard({
+  name,
+  price,
+  details,
+  onPress,
+}: MenuCardProps) {
   return (
     <Pressable style={styles.card} onPress={onPress}>
       <Text style={styles.name}>{name}</Text>
